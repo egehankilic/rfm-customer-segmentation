@@ -68,8 +68,8 @@ This project includes a detailed analytical report (in German) documenting the f
 **Source:** UCI Machine Learning Repository  
 **Dataset:** Online Retail  
 
-- ~540,000 transactions  
-- ~4,300 customers after preprocessing  
+- 541,909 transaction rows  
+- 4,338 customers after preprocessing  
 - Real-world retail dataset  
 
 ---
@@ -105,14 +105,24 @@ Clustering performance is evaluated using:
 
 ## Key Results
 
-The clustering reveals distinct customer segments such as:
+K-Means was tested with 2 to 8 clusters. The silhouette score was highest at **k = 5**.
 
-- High-value loyal customers  
-- Frequent low-spending customers  
-- Inactive or churn-risk customers  
-- High-spending but infrequent customers  
+- Silhouette Score: **0.617**
+- Davies-Bouldin Index: **0.714**
+- 4,338 customers, from 397,884 valid transaction rows (541,909 before cleaning)
 
-These segments can be used to support targeted marketing strategies.
+| Cluster | Customers | Median days since last purchase | Median orders | Share of revenue |
+| --- | ---: | ---: | ---: | ---: |
+| 0 | 3,060 | 33 | 3 | 47% |
+| 1 | 1,063 | 243 | 1 | 6% |
+| 2 | 6 | 1 | 111 | 4% |
+| 3 | 203 | 5 | 19 | 31% |
+| 4 | 6 | 5 | 51 | 13% |
+
+The share of revenue is customers times mean revenue, from the profile table in the notebook.
+Clusters 2, 3 and 4 together are 215 customers (5%) and bring 48% of the revenue. Cluster 1
+is the inactive group. Clusters 2 and 4 hold only six customers each, because the outliers
+were kept.
 
 ---
 
@@ -131,7 +141,7 @@ These segments can be used to support targeted marketing strategies.
 
 Clone the repository:
 ```bash
-git clone https://github.com/egehank1/rfm-customer-segmentation.git
+git clone https://github.com/egehankilic/rfm-customer-segmentation.git
 cd rfm-customer-segmentation
 ```
 
